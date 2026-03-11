@@ -1,64 +1,259 @@
-
 <!DOCTYPE html>
 <html lang="hi">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>मानसरोवर साहित्य अकादमी</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
-body{font-family:'Noto Sans Devanagari',sans-serif;margin:0;background:#f4f6fb;color:#222}
-header{background:linear-gradient(120deg,#5b6cff,#7a8bff);color:white;text-align:center;padding:30px 15px}
-nav{background:#222;text-align:center;padding:12px}
-nav a{color:white;margin:0 12px;text-decoration:none;font-weight:600}
-.hero{padding:40px 20px;text-align:center}
-.section{padding:30px 20px;max-width:900px;margin:auto}
-.card{background:white;padding:20px;margin:15px 0;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
-footer{background:#111;color:white;text-align:center;padding:18px;margin-top:30px}
+
+body{
+font-family:'Noto Sans Devanagari',sans-serif;
+margin:0;
+background:#f5f5f5;
+}
+
+header{
+background:#7b0000;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+}
+
+nav a{
+color:white;
+margin:10px;
+text-decoration:none;
+}
+
+.hero{
+background:linear-gradient(120deg,#ff7e5f,#feb47b);
+padding:70px;
+text-align:center;
+color:white;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:black;
+color:white;
+cursor:pointer;
+}
+
+section{
+padding:40px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+textarea{
+width:100%;
+height:120px;
+}
+
+footer{
+background:#7b0000;
+color:white;
+text-align:center;
+padding:20px;
+}
+
 </style>
+
 </head>
 
 <body>
 
 <header>
-<h1>मानसरोवर साहित्य अकादमी</h1>
-<p>लिखते रहिए – पढ़ते रहिए</p>
-</header>
+
+<h2>मानसरोवर साहित्य अकादमी</h2>
 
 <nav>
-<a href="#">होम</a>
-<a href="#">रचना लिखें</a>
-<a href="#">लेखक समुदाय</a>
-<a href="#">साहित्य विश्वविद्यालय</a>
+
+<a href="#stories">रचनाएँ</a>
+<a href="#write">लिखें</a>
+<a href="#leaderboard">टॉप लेखक</a>
+<a href="#chat">चैट</a>
+<a href="#university">विश्वविद्यालय</a>
+
 </nav>
 
+</header>
+
 <div class="hero">
-<h2>आपकी रचनाओं का डिजिटल घर</h2>
-<p>कविता • कहानी • ग़ज़ल • लेख</p>
-</div>
 
-<div class="section">
+<h1>लिखते रहिए – पढ़ते रहिए</h1>
 
-<div class="card">
-<h3>अपनी रचना प्रकाशित करें</h3>
-<p>लेखक यहाँ अपनी कविता, कहानी और लेख प्रकाशित कर सकते हैं।</p>
-</div>
-
-<div class="card">
-<h3>लेखक समुदाय</h3>
-<p>साहित्य प्रेमियों और लेखकों से जुड़ें और चर्चा करें।</p>
-</div>
-
-<div class="card">
-<h3>मानसरोवर साहित्य विश्वविद्यालय</h3>
-<p>कविता लेखन, कहानी लेखन और ग़ज़ल लेखन के ऑनलाइन कोर्स।</p>
-</div>
+<p>अपनी कविता और कहानी दुनिया तक पहुँचाइए</p>
 
 </div>
+
+<section id="stories">
+
+<h2>🔥 ट्रेंडिंग रचनाएँ</h2>
+
+<div id="storyList" class="grid"></div>
+
+</section>
+
+<section id="write">
+
+<h2>✍️ नई रचना लिखें</h2>
+
+<input id="title" placeholder="शीर्षक">
+
+<br><br>
+
+<textarea id="content" placeholder="अपनी कहानी लिखें"></textarea>
+
+<br><br>
+
+<button onclick="publish()">Publish</button>
+
+</section>
+
+<section id="leaderboard">
+
+<h2>🏆 टॉप लेखक</h2>
+
+<ol>
+
+<li>अजय शर्मा – 120 रचनाएँ</li>
+<li>सीमा वर्मा – 95 रचनाएँ</li>
+<li>दीपक सिंह – 80 रचनाएँ</li>
+
+</ol>
+
+</section>
+
+<section id="chat">
+
+<h2>💬 लेखक चैट रूम</h2>
+
+<input id="msg">
+
+<button onclick="send()">Send</button>
+
+<div id="chatbox"></div>
+
+</section>
+
+<section id="university">
+
+<h2>🎓 मानसरोवर साहित्य विश्वविद्यालय</h2>
+
+<p>✍️ कविता लेखन मार्गदर्शन</p>
+<p>📚 कहानी लेखन कार्यशाला</p>
+<p>📖 लेखन सीखने के कोर्स</p>
+
+</section>
+
+<section>
+
+<h2>💰 प्लेटफॉर्म से कमाई के तरीके</h2>
+
+<ul>
+
+<li>Premium Membership</li>
+<li>Writing Courses</li>
+<li>Ads Revenue</li>
+<li>Story Promotion</li>
+<li>Ebook Publishing</li>
+<li>Writing Competition</li>
+<li>Reader Donations</li>
+
+</ul>
+
+</section>
 
 <footer>
+
 © 2026 मानसरोवर साहित्य अकादमी
+
 </footer>
 
+<script>
+
+let stories=[]
+
+function publish(){
+
+let title=document.getElementById("title").value
+let content=document.getElementById("content").value
+
+stories.push({title,content,likes:0})
+
+render()
+
+}
+
+function like(i){
+
+stories[i].likes++
+
+render()
+
+}
+
+function render(){
+
+let html=""
+
+stories.forEach((s,i)=>{
+
+html+=`
+
+<div class="card">
+
+<h3>${s.title}</h3>
+
+<p>${s.content}</p>
+
+<button onclick="like(${i})">❤️ Like ${s.likes}</button>
+
+<input placeholder="comment">
+
+</div>
+
+`
+
+})
+
+document.getElementById("storyList").innerHTML=html
+
+}
+
+function send(){
+
+let msg=document.getElementById("msg").value
+
+let box=document.getElementById("chatbox")
+
+box.innerHTML+="<p>"+msg+"</p>"
+
+}
+
+</script>
+
 </body>
+
 </html>
